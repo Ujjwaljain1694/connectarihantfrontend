@@ -26,7 +26,7 @@ function ImageSlider() {
 
 
 
-  
+
 
   // const [currentIndex, setCurrentIndex] = useState(4); // start with arihant plus first
 
@@ -158,7 +158,7 @@ function ImageSlider() {
 
 
 
-        
+
   //     </div>
 
   //   </div>

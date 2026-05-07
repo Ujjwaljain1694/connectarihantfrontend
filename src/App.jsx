@@ -1,6 +1,6 @@
 import React from 'react';
 import Dashboard from './Dashboard';
-import Payout from './Payout';
+import Payout from './pages/Payout.jsx';
 import BulkPayout from './pages/BulkPayout';
 import PayoutRequest from './pages/PayoutRequest';
 import CancelRequest from './pages/CancelRequest';
@@ -36,7 +36,7 @@ import Mandate from './Mandate.jsx';
 import ProductDeck from './ProductDeck.jsx';
 import MFStructure from './MFStructure.jsx';
 import WealthBasket from './WealthBasket.jsx';
-import SIPCalculator from './SipRevenueCalculator.jsx';
+import SIPCalculator from './pages/SipRevenueCalculator.jsx';
 import Bonds from './Bonds.jsx';
 import AlgoBrokerage from './AlgoBrokerage.jsx';
 import Download from './Download.jsx';

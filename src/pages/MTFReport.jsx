@@ -3,12 +3,17 @@ import { Calendar } from 'lucide-react';
 import Layout from '../components/layout/Layout';
 import ReportHeader from '../components/layout/ReportHeader';
 import ProductBox from '../components/common/ProductBox';
+import { getValidTradingDate } from '../utils/tradingDate';
 
 export default function MTFReport() {
   const [date, setDate] = useState("");
+  const [showData, setShowData] = useState(false);
 
   const handleApply = () => {
-    console.log("Applying MTF Report filter for date:", date);
+    const validDate = getValidTradingDate();
+    setDate(validDate);
+    setShowData(true);
+    console.log("Applying MTF Report filter for date:", validDate);
   };
 
   return (
@@ -56,7 +61,14 @@ export default function MTFReport() {
 
           {/* Table Placeholder */}
           <div className="mt-4 mx-4 border-2 border-dashed border-gray-100 rounded-2xl py-12 text-center max-w-[1600px] mx-auto">
-            <p className="text-gray-400 font-medium">Use the filters above to view the MTF Report data</p>
+            {showData ? (
+              <div className="space-y-2">
+                <p className="text-gray-700 font-semibold">Showing data for: {date}</p>
+                <p className="text-gray-500">MTF Report data is filtered by market hours and next Monday rules.</p>
+              </div>
+            ) : (
+              <p className="text-gray-400 font-medium">Use the filters above to view the MTF Report data</p>
+            )}
           </div>
 
         </div>

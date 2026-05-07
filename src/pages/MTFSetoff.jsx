@@ -3,12 +3,18 @@ import { Search } from 'lucide-react';
 import Layout from '../components/layout/Layout';
 import ReportHeader from '../components/layout/ReportHeader';
 import ProductBox from '../components/common/ProductBox';
+import { getValidTradingDate } from '../utils/tradingDate';
 
 export default function MTFSetoff() {
   const [clientCode, setClientCode] = useState("");
+  const [tradingDate, setTradingDate] = useState("");
+  const [showData, setShowData] = useState(false);
 
   const handleApply = () => {
-    console.log("Applying MTF Setoff filter for client:", clientCode);
+    const validDate = getValidTradingDate();
+    setTradingDate(validDate);
+    setShowData(true);
+    console.log("Applying MTF Setoff filter for client:", clientCode, "date:", validDate);
   };
 
   return (
@@ -54,7 +60,14 @@ export default function MTFSetoff() {
 
           {/* Table Placeholder */}
           <div className="mt-4 mx-4 border-2 border-dashed border-gray-100 rounded-2xl py-12 text-center max-w-[1600px] mx-auto">
-            <p className="text-gray-400 font-medium">Use the filters above to view the MTF Setoff data</p>
+            {showData ? (
+              <div className="space-y-2">
+                <p className="text-gray-700 font-semibold">Showing data for: {tradingDate}</p>
+                <p className="text-gray-500">MTF Setoff data is filtered by market hours and next Monday rules.</p>
+              </div>
+            ) : (
+              <p className="text-gray-400 font-medium">Use the filters above to view the MTF Setoff data</p>
+            )}
           </div>
 
         </div>
